@@ -1,0 +1,169 @@
+/* --- ESTILOS GERAIS E VARIÁVEIS --- */
+:root {
+  --background-color: #121826;
+  --box-background: rgba(30, 41, 59, 0.5);
+  --primary-accent-color: #00e6e6;
+  --text-color: #f0f0f0;
+  --placeholder-color: #9ca3af;
+  --border-color: rgba(55, 65, 81, 0.6);
+  --success-color: #4ade80;
+  --warning-color: #facc15;
+  --error-color: #f87171;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* --- CONTAINER PRINCIPAL --- */
+.container {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 800px;
+}
+
+/* --- PAINÉIS DE CRIPTOGRAFIA/DESCRIPTOGRAFIA --- */
+.box {
+  background: var(--box-background);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px); /* Efeito de vidro fosco */
+  flex: 1; /*Estava width: 100%*/
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.box h2 {
+  text-align: center;
+  margin: 0;
+  font-weight: 600;
+  color: var(--primary-accent-color);
+  text-shadow: 0 0 5px rgba(0, 230, 230, 0.5);
+}
+
+/* --- CAMPOS DE TEXTO (TEXTAREA E INPUT) --- */
+textarea,
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  resize: none;
+  background-color: rgba(0, 0, 0, 0.2);
+  color: var(--text-color);
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+textarea:focus,
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary-accent-color);
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: var(--placeholder-color);
+  opacity: 1;
+}
+
+textarea#resultadoCriptografia,
+textarea#resultadoDescriptografia {
+  min-height: 100px;
+  cursor: default;
+}
+
+/* --- BOTÃO --- */
+button {
+  background: var(--primary-accent-color);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  color: #121826;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #00ffff; /* Um pouco mais brilhante no hover */
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* --- MENSAGENS DE STATUS --- */
+.msg {
+  font-size: 13px;
+  text-align: center;
+  min-height: 20px;
+  font-weight: 500;
+}
+
+/* Cores específicas para as mensagens, baseadas no script.js */
+.msg:not(:empty) {
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: rgba(0,0,0,0.2);
+}
+
+#msgCripto:not(:empty),
+#msgDescripto:not(:empty) {
+    color: var(--success-color);
+}
+
+/* Você pode adicionar classes via JS para mudar a cor para aviso ou erro */
+.msg.warning {
+  color: var(--warning-color);
+}
+
+.msg.error {
+  color: var(--error-color);
+}
+
+
+/* --- RESPONSIVIDADE PARA DISPOSITIVOS MÓVEIS --- */
+@media (max-width: 768px) {
+  body {
+    align-items: flex-start;
+  }
+
+  .container {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .box {
+    width: 100%;
+    max-width: 500px; /* Ajusta a largura máxima para telas menores */
+  }
+}
