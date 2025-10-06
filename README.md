@@ -9,7 +9,8 @@ Um projeto que permite criptografar e descriptografar mensagens usando o algorit
 ✔ Interface simples e intuitiva para facilitar o uso.
 
 ## Prévia
-<img width="1919" height="959" alt="image" src="https://github.com/user-attachments/assets/b691718a-b628-4239-b8a0-0ecaf47ed881" />
+<img width="1919" height="895" alt="image" src="https://github.com/user-attachments/assets/5f22cb21-b8c1-443a-a545-06136399a7c9" />
+
 
 
 ## 🛠 Tecnologias utilizadas
